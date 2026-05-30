@@ -1,5 +1,5 @@
 import unittest
-from calc import add, multiply  # multiply jeszcze nie istnieje -> RED
+from calc import add, multiply, divide  # multiply jeszcze nie istnieje -> RED
 
 
 class TestCalc(unittest.TestCase):
@@ -16,6 +16,14 @@ class TestCalc(unittest.TestCase):
 
     def test_multiply_negative(self):
         self.assertEqual(multiply(-2, 3), -6)
+
+
+    def test_divide(self):
+        self.assertEqual(divide(10, 2), 5)
+
+    def test_divide_by_zero_raises(self):
+        with self.assertRaises(ValueError):
+            divide(1, 0)
 
 
 if __name__ == "__main__":
